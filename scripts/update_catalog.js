@@ -57,11 +57,11 @@ files.forEach(file => {
   const questionsCount = countQuestionsInHtml(content);
 
   const isMath = title.includes('數學') || file.includes('math');
-  const isChinese = title.includes('國文') || title.includes('吃冰') || title.includes('夏夜') || file.includes('eating-ice') || file.includes('summer-night');
+  const isChinese = title.includes('國文') || title.includes('吃冰') || title.includes('夏夜') || title.includes('差不多') || file.includes('eating-ice') || file.includes('summer-night') || file.includes('chabuduo');
   const subject = isMath ? '數學' : (isChinese ? '國文' : '特教');
 
   const grade = (title.includes('一年級') || title.includes('國一') || title.includes('七年級') || isChinese) ? '七年級' : '國中';
-  const unit = title.includes('吃冰的滋味') ? '吃冰的滋味' : (title.includes('夏夜') ? '夏夜' : (title.includes('段考') ? '第一次段考' : ''));
+  const unit = title.includes('吃冰的滋味') ? '吃冰的滋味' : (title.includes('夏夜') ? '夏夜' : (title.includes('差不多') ? '差不多先生傳' : (title.includes('段考') ? '第一次段考' : '')));
 
   if (existingIndex >= 0) {
     catalog[existingIndex].title = title;

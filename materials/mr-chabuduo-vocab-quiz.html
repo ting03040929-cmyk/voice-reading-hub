@@ -1,0 +1,1551 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c4a5a">
+  <meta name="description" content="七年級國文《差不多先生傳》語詞學習單：一、語詞配意思（8題）與二、選語詞填句子（8題）共16題。純淨練習測驗版無公佈答案，支援微軟真人語音與平板原生發音雙引擎。">
+  <title>差不多先生語詞學習單・語音報讀練習</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c4a5a'/%3E%3Cpath d='M16 29h9l12-10v26L25 35h-9z' fill='%23ffd166'/%3E%3Cpath d='M44 25c3 3 3 11 0 14M49 20c6 6 6 18 0 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #12343b;
+      --muted: #557178;
+      --navy: #0c4a5a;
+      --navy-dark: #083542;
+      --teal: #dff5f2;
+      --teal-light: #f0fdf4;
+      --yellow: #ffd166;
+      --yellow-dark: #9a6500;
+      --card: #ffffff;
+      --line: #cfe4e5;
+      --shadow: 0 10px 25px rgba(12, 74, 90, .08);
+      --highlight-bg: #fffde7;
+      --primary-accent: #0f766e;
+      --primary-hover: #115e59;
+      --selected-bg: #e0f2fe;
+      --selected-border: #0284c7;
+      --selected-text: #0369a1;
+      --blank-gold: #fef3c7;
+      --blank-border: #f59e0b;
+      --blank-text: #b45309;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: #eef8f8;
+      color: var(--ink);
+      font-family: "LXGW WenKai TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      font-size: 19px;
+      line-height: 1.65;
+    }
+
+    button, select, input { font: inherit; }
+    button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, select:focus-visible {
+      outline: 4px solid #f4ad38;
+      outline-offset: 2px;
+    }
+
+    /* 頂部固定列 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 53, 66, .98);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: white;
+      box-shadow: 0 3px 16px rgba(0, 0, 0, .18);
+    }
+
+    .topbar-inner {
+      width: min(1080px, 100%);
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--yellow);
+      color: var(--navy-dark);
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      font-weight: 800;
+      letter-spacing: .02em;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+    .btn-home:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .engine-toggle-group {
+      display: inline-flex;
+      background: rgba(255, 255, 255, .15);
+      padding: 3px;
+      border-radius: 2rem;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .engine-btn {
+      border: none;
+      background: transparent;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      border-radius: 1.5rem;
+      transition: all 0.2s;
+    }
+
+    .engine-btn.active {
+      background: var(--yellow);
+      color: var(--navy-dark);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      border: 1px solid rgba(255, 255, 255, .25);
+      background: rgba(255, 255, 255, .1);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: .88rem;
+      transition: all .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tool-btn:hover { background: rgba(255, 255, 255, .22); }
+    .tool-btn.active { background: #f43f5e; border-color: #f43f5e; color: white; }
+
+    .speed-wrapper {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .85rem;
+      background: rgba(255, 255, 255, .08);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .speed-wrapper select {
+      background: transparent;
+      border: none;
+      color: var(--yellow);
+      font-weight: 800;
+      font-size: .9rem;
+      cursor: pointer;
+    }
+    .speed-wrapper select option {
+      background: var(--navy-dark);
+      color: white;
+    }
+
+    /* 播放狀態列 */
+    .status-banner {
+      background: #e0f2f1;
+      border-bottom: 1px solid #b2dfdb;
+      padding: 8px 16px;
+      font-size: 0.92rem;
+      color: #004d40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .status-inner {
+      width: min(1080px, 100%);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* 主內容容器 */
+    .container {
+      width: min(960px, 94%);
+      margin: 20px auto 60px;
+    }
+
+    /* 說明卡片 */
+    .intro-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 22px 26px;
+      margin-bottom: 22px;
+      border: 2px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .intro-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .intro-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: .88rem;
+      font-weight: 800;
+    }
+
+    .intro-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      color: var(--navy-dark);
+      font-weight: 800;
+    }
+
+    .intro-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+
+    /* 大題切換與跳題導覽 */
+    .section-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-tab-btn {
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: var(--card);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+    .section-tab-btn:hover {
+      border-color: #0284c7;
+      background: #f0f9ff;
+    }
+    .section-tab-btn.active {
+      background: var(--navy);
+      color: white;
+      border-color: var(--navy);
+      box-shadow: 0 2px 8px rgba(12, 74, 90, 0.25);
+    }
+
+    .q-nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    .q-nav-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .q-nav-group-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      margin-left: 6px;
+    }
+
+    .q-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--ink);
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .q-nav-btn:hover {
+      border-color: #0284c7;
+      background: #f0f9ff;
+    }
+
+    .q-nav-btn.done {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0369a1;
+      font-weight: 900;
+    }
+
+    /* 大題橫幅 */
+    .section-header-banner {
+      background: linear-gradient(135deg, #0c4a5a 0%, #115e59 100%);
+      color: white;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(12, 74, 90, 0.15);
+    }
+    .section-header-banner:first-of-type { margin-top: 0; }
+
+    .section-header-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-header-desc {
+      font-size: 0.95rem;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    /* 備選語詞／意思卡 Bank Card */
+    .bank-card {
+      background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+      border: 2px solid #38bdf8;
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .bank-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .bank-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .bank-chip {
+      background: #ffffff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      transition: all 0.2s;
+    }
+
+    .bank-chip:hover {
+      border-color: #0284c7;
+      background: #f0f9ff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(2, 132, 199, .15);
+    }
+
+    .bank-chip-badge {
+      background: #0284c7;
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .bank-chip-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      flex-grow: 1;
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .bank-chip-sound {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.8rem;
+      color: #475569;
+      flex-shrink: 0;
+    }
+
+    /* 題目卡片 */
+    .question-card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      transition: border-color .2s ease, box-shadow .2s ease;
+      scroll-margin-top: 140px;
+    }
+
+    .question-card:focus-within, .question-card.highlight {
+      border-color: var(--primary-accent);
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.15);
+    }
+
+    .question-card.speaking {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px #fef08a;
+    }
+
+    .question-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .question-badge {
+      background: var(--navy);
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .listen-btn {
+      background: var(--teal);
+      border: 1.5px solid #99f6e4;
+      color: var(--navy-dark);
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .listen-btn:hover { background: #ccfbf1; border-color: #5eead4; }
+    .listen-btn.speaking {
+      background: #fde047;
+      border-color: #ca8a04;
+      color: #854d0e;
+    }
+
+    .question-body {
+      font-size: 1.25rem;
+      line-height: 1.85;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* 括號填答區 */
+    .paren-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      padding: 2px 12px;
+      background: #f8fafc;
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      color: #64748b;
+      font-weight: 900;
+      font-size: 1.25rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .paren-box:hover {
+      border-color: #0284c7;
+      background: #f0f9ff;
+    }
+
+    .paren-box.filled {
+      background: #e0f2fe;
+      border: 2px solid #0284c7;
+      color: #0369a1;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.15);
+    }
+
+    /* 挖空底線填答區 (Section 2) */
+    .blank-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 120px;
+      padding: 2px 14px;
+      background: var(--blank-gold);
+      border-bottom: 3px solid var(--blank-border);
+      border-radius: 6px;
+      color: var(--blank-text);
+      font-weight: 900;
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .blank-box:hover {
+      background: #fde68a;
+      border-bottom-color: #d97706;
+    }
+
+    .blank-box.filled {
+      background: #e0f2fe;
+      border-bottom: 3px solid #0284c7;
+      color: #0369a1;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.15);
+    }
+
+    .options-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-btn {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s;
+      min-height: 48px;
+    }
+
+    .choice-btn:hover {
+      border-color: #0284c7;
+      background: #f0f9ff;
+    }
+
+    .choice-btn.selected {
+      background: #0284c7;
+      border-color: #0369a1;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+    }
+
+    .choice-badge {
+      background: #f1f5f9;
+      color: #0f172a;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .choice-btn.selected .choice-badge {
+      background: #ffffff;
+      color: #0369a1;
+    }
+
+    .btn-clear-q {
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      color: #64748b;
+      cursor: pointer;
+    }
+    .btn-clear-q:hover { background: #f1f5f9; color: #334155; }
+
+    /* 底部功能卡 */
+    .bottom-bar {
+      margin-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--card);
+      padding: 16px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-print, .btn-reset-all {
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .btn-print {
+      background: #0f766e;
+      color: white;
+      border: none;
+    }
+    .btn-print:hover { background: #115e59; }
+
+    .btn-reset-all {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+    .btn-reset-all:hover { background: #fecaca; }
+
+    /* A4 列印樣式 (純淨學生學習單) */
+    @media print {
+      .topbar, .status-banner, .section-tabs, .q-nav-bar, .listen-btn, .options-label, .options-grid, .bottom-bar, .bank-chip-sound, .btn-home {
+        display: none !important;
+      }
+      body {
+        background: white !important;
+        color: black !important;
+        font-size: 14pt !important;
+      }
+      .container {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .intro-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 0 10px 0 !important;
+        border-bottom: 2px solid #000 !important;
+        margin-bottom: 15px !important;
+      }
+      .section-header-banner {
+        background: none !important;
+        color: black !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 10px 0 !important;
+        border-bottom: 1.5px solid #000 !important;
+        page-break-after: avoid;
+      }
+      .bank-card {
+        border: 1px solid #333 !important;
+        background: #fafafa !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+      .bank-chip {
+        border: 1px solid #666 !important;
+        background: white !important;
+      }
+      .question-card {
+        border: 1px solid #bbb !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+        margin-bottom: 12px !important;
+        padding: 10px 14px !important;
+      }
+      .paren-box {
+        background: white !important;
+        border: 1px solid #000 !important;
+        color: black !important;
+      }
+      .blank-box {
+        background: transparent !important;
+        border-bottom: 1.5px solid #000 !important;
+        color: black !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 頂部固定列 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">📖</span>
+        <div>
+          <h1>差不多先生語詞學習單</h1>
+        </div>
+      </a>
+
+      <div class="engine-toggle-group" title="切換語音引擎">
+        <button type="button" class="engine-btn" id="engine-btn-native" onclick="switchEngine('native')">📱 平板原生語音</button>
+        <button type="button" class="engine-btn active" id="engine-btn-mp3" onclick="switchEngine('mp3')">☁️ 微軟真人語音</button>
+      </div>
+
+      <div class="toolbar">
+        <a class="btn-home" href="../index.html">🏠 回首頁</a>
+        <button class="tool-btn" type="button" onclick="testAudioSound()">🔔 測聲音</button>
+        <button class="tool-btn" id="btnPlayAll" type="button" onclick="togglePlayAll()">▶ 循序朗讀全部</button>
+        <div class="speed-wrapper">
+          <span>語速:</span>
+          <select id="speedSelect" onchange="changeSpeed(this.value)">
+            <option value="0.8">0.8x</option>
+            <option value="0.9" selected>0.9x</option>
+            <option value="1.0">1.0x</option>
+            <option value="1.2">1.2x</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 播放狀態列 -->
+  <div class="status-banner">
+    <div class="status-inner">
+      <span id="statusText">🔊 語音已就緒 (微軟真人語音)，請點擊題目或選項發音</span>
+      <span id="progressText" style="font-weight: 800; color: #0f766e;">作答進度：0 / 16 題</span>
+    </div>
+  </div>
+
+  <audio id="globalAudioPlayer" preload="auto" playsinline webkit-playsinline style="position:absolute; bottom:0; left:0; width:1px; height:1px; opacity:0.01; pointer-events:none;"></audio>
+
+  <main class="container">
+    <!-- 介紹卡片 -->
+    <section class="intro-card">
+      <div class="intro-header">
+        <div class="intro-badges">
+          <span class="intro-badge">國文 七年級</span>
+          <span class="intro-badge">胡適《差不多先生傳》</span>
+          <span class="intro-badge" style="background:#fef3c7; color:#92400e; border-color:#fde68a;">特教無障礙點讀版</span>
+        </div>
+      </div>
+      <h2>差不多先生語詞學習單</h2>
+      <p>本學習單包含兩大題共 16 題：第一大題「語詞配意思（第1~8題）」與第二大題「選語詞填句子（第9~16題）」。點擊選項即可互動填答並朗讀發音，完全不劇透答案。</p>
+    </section>
+
+    <!-- 大題切換與跳題導覽 -->
+    <div class="section-tabs">
+      <button class="section-tab-btn active" id="tab-all" onclick="filterSection('all')">📚 全部題目 (16題)</button>
+      <button class="section-tab-btn" id="tab-sec1" onclick="filterSection('sec1')">一、語詞配意思 (1~8題)</button>
+      <button class="section-tab-btn" id="tab-sec2" onclick="filterSection('sec2')">二、選語詞填句子 (9~16題)</button>
+    </div>
+
+    <div class="q-nav-bar" id="qNavBar">
+      <span class="q-nav-title">快速跳題：</span>
+      <span class="q-nav-group-label">一</span>
+      <div id="qNavSec1" style="display:inline-flex; gap:6px;"></div>
+      <span class="q-nav-group-label">二</span>
+      <div id="qNavSec2" style="display:inline-flex; gap:6px;"></div>
+    </div>
+
+    <!-- 第一大題容器 -->
+    <section id="section-1-area">
+      <div class="section-header-banner">
+        <div>
+          <div class="section-header-title">
+            <span>一、語詞配意思</span>
+          </div>
+          <div class="section-header-desc">在（　　）裡寫上正確意思的代號。</div>
+        </div>
+        <button class="listen-btn" type="button" onclick="playAudio('intro-sec1.mp3', '第一大題：語詞配意思。在括號裡寫上正確意思的代號。', this)">
+          🔊 聽大題說明
+        </button>
+      </div>
+
+      <!-- 意思備選盒 (A~H) -->
+      <div class="bank-card">
+        <div class="bank-head">
+          <span class="bank-title">📋 意思選項盒（點擊可聽發音）</span>
+        </div>
+        <div class="bank-grid" id="meaningBankGrid"></div>
+      </div>
+
+      <!-- 第一大題題目清單 -->
+      <div id="quizContainerSec1"></div>
+    </section>
+
+    <!-- 第二大題容器 -->
+    <section id="section-2-area">
+      <div class="section-header-banner">
+        <div>
+          <div class="section-header-title">
+            <span>二、選語詞填句子</span>
+          </div>
+          <div class="section-header-desc">從語詞盒裡選出合適的語詞，寫在空格上。每個語詞只用一次。</div>
+        </div>
+        <button class="listen-btn" type="button" onclick="playAudio('intro-sec2.mp3', '第二大題：選語詞填句子。從語詞盒裡選出合適的語詞，寫在空格上。每個語詞只用一次。', this)">
+          🔊 聽大題說明
+        </button>
+      </div>
+
+      <!-- 語詞盒 -->
+      <div class="bank-card">
+        <div class="bank-head">
+          <span class="bank-title">📦 語詞盒（點擊可聽發音）</span>
+        </div>
+        <div class="bank-grid" id="wordBankGrid"></div>
+      </div>
+
+      <!-- 第二大題題目清單 -->
+      <div id="quizContainerSec2"></div>
+    </section>
+
+    <!-- 底部控制按鈕 -->
+    <section class="bottom-bar">
+      <button class="btn-print" type="button" onclick="window.print()">🖨️ 列印純淨學習單 (A4)</button>
+      <button class="btn-reset-all" type="button" onclick="resetAllAnswers()">↺ 清空全部作答重新練習</button>
+    </section>
+  </main>
+
+  <script>
+    // 意思選項 (A~H)
+    const meaningOptions = [
+      { letter: "A", text: "一下停、一下又接著，沒有連在一起", mp3: "sec1-opt-A.mp3" },
+      { letter: "B", text: "很重視，要求做得很好", mp3: "sec1-opt-B.mp3" },
+      { letter: "C", text: "很在意小事，不肯吃虧", mp3: "sec1-opt-C.mp3" },
+      { letter: "D", text: "很多人都知道，名氣很大", mp3: "sec1-opt-D.mp3" },
+      { letter: "E", text: "有一點太……了", mp3: "sec1-opt-E.mp3" },
+      { letter: "F", text: "做事不小心，常常出錯", mp3: "sec1-opt-F.mp3" },
+      { letter: "G", text: "很細心、很聰明，不容易出錯", mp3: "sec1-opt-G.mp3" },
+      { letter: "H", text: "不緊張、不著急，慢慢地做", mp3: "sec1-opt-H.mp3" }
+    ];
+
+    // 語詞盒 (1~8)
+    const wordBox = [
+      { id: 1, word: "有名", mp3: "sec2-word-1.mp3" },
+      { id: 2, word: "講究", mp3: "sec2-word-2.mp3" },
+      { id: 3, word: "精明", mp3: "sec2-word-3.mp3" },
+      { id: 4, word: "粗心大意", mp3: "sec2-word-4.mp3" },
+      { id: 5, word: "不慌不忙", mp3: "sec2-word-5.mp3" },
+      { id: 6, word: "未免", mp3: "sec2-word-6.mp3" },
+      { id: 7, word: "斷斷續續", mp3: "sec2-word-7.mp3" },
+      { id: 8, word: "計較", mp3: "sec2-word-8.mp3" }
+    ];
+
+    // 16 道題目（嚴格標準 JSON 陣列）
+    const questions = [
+      // 第一大題：語詞配意思 (1~8)
+      {
+        "id": 1,
+        "section": "一、語詞配意思",
+        "displayId": "1",
+        "word": "有名",
+        "mp3": "q01.mp3",
+        "spokenText": "第1題。有名。括號。"
+      },
+      {
+        "id": 2,
+        "section": "一、語詞配意思",
+        "displayId": "2",
+        "word": "講究",
+        "mp3": "q02.mp3",
+        "spokenText": "第2題。講究。括號。"
+      },
+      {
+        "id": 3,
+        "section": "一、語詞配意思",
+        "displayId": "3",
+        "word": "精明",
+        "mp3": "q03.mp3",
+        "spokenText": "第3題。精明。括號。"
+      },
+      {
+        "id": 4,
+        "section": "一、語詞配意思",
+        "displayId": "4",
+        "word": "粗心大意",
+        "mp3": "q04.mp3",
+        "spokenText": "第4題。粗心大意。括號。"
+      },
+      {
+        "id": 5,
+        "section": "一、語詞配意思",
+        "displayId": "5",
+        "word": "不慌不忙",
+        "mp3": "q05.mp3",
+        "spokenText": "第5題。不慌不忙。括號。"
+      },
+      {
+        "id": 6,
+        "section": "一、語詞配意思",
+        "displayId": "6",
+        "word": "未免",
+        "mp3": "q06.mp3",
+        "spokenText": "第6題。未免。括號。"
+      },
+      {
+        "id": 7,
+        "section": "一、語詞配意思",
+        "displayId": "7",
+        "word": "斷斷續續",
+        "mp3": "q07.mp3",
+        "spokenText": "第7題。斷斷續續。括號。"
+      },
+      {
+        "id": 8,
+        "section": "一、語詞配意思",
+        "displayId": "8",
+        "word": "計較",
+        "mp3": "q08.mp3",
+        "spokenText": "第8題。計較。括號。"
+      },
+
+      // 第二大題：選語詞填句子 (9~16)
+      {
+        "id": 9,
+        "section": "二、選語詞填句子",
+        "displayId": "1",
+        "prefix": "臺灣的珍珠奶茶很",
+        "suffix": "，外國人也喜歡喝。",
+        "mp3": "q09.mp3",
+        "spokenText": "第1題。臺灣的珍珠奶茶很空格，外國人也喜歡喝。"
+      },
+      {
+        "id": 10,
+        "section": "二、選語詞填句子",
+        "displayId": "2",
+        "prefix": "奶奶穿衣服很",
+        "suffix": "，顏色一定要搭配好。",
+        "mp3": "q10.mp3",
+        "spokenText": "第2題。奶奶穿衣服很空格，顏色一定要搭配好。"
+      },
+      {
+        "id": 11,
+        "section": "二、選語詞填句子",
+        "displayId": "3",
+        "prefix": "哥哥很",
+        "suffix": "，一下子就發現店員找錯錢了。",
+        "mp3": "q11.mp3",
+        "spokenText": "第3題。哥哥很空格，一下子就發現店員找錯錢了。"
+      },
+      {
+        "id": 12,
+        "section": "二、選語詞填句子",
+        "displayId": "4",
+        "prefix": "我太",
+        "suffix": "，把作業忘在家裡了。",
+        "mp3": "q12.mp3",
+        "spokenText": "第4題。我太空格，把作業忘在家裡了。"
+      },
+      {
+        "id": 13,
+        "section": "二、選語詞填句子",
+        "displayId": "5",
+        "prefix": "火災演練時，大家要",
+        "suffix": "地排隊走出教室。",
+        "mp3": "q13.mp3",
+        "spokenText": "第5題。火災演練時，大家要空格地排隊走出教室。"
+      },
+      {
+        "id": 14,
+        "section": "二、選語詞填句子",
+        "displayId": "6",
+        "prefix": "只是借一枝筆就要收錢，",
+        "suffix": "太小氣了。",
+        "mp3": "q14.mp3",
+        "spokenText": "第6題。只是借一枝筆就要收錢，空格太小氣了。"
+      },
+      {
+        "id": 15,
+        "section": "二、選語詞填句子",
+        "displayId": "7",
+        "prefix": "手機訊號不好，媽媽的聲音",
+        "suffix": "的。",
+        "mp3": "q15.mp3",
+        "spokenText": "第7題。手機訊號不好，媽媽的聲音空格的。"
+      },
+      {
+        "id": 16,
+        "section": "二、選語詞填句子",
+        "displayId": "8",
+        "prefix": "我們是好朋友，不要",
+        "suffix": "誰付的錢比較多。",
+        "mp3": "q16.mp3",
+        "spokenText": "第8題。我們是好朋友，不要空格誰付的錢比較多。"
+      }
+    ];
+
+    const AUDIO_BASE_DIR = 'audio/mr-chabuduo-vocab-quiz/';
+    let currentEngine = localStorage.getItem('voice_hub_engine') || 'mp3';
+    let currentPlaybackRate = 0.9;
+    let isPlayingAll = false;
+    let playAllIndex = 0;
+    let userAnswers = {}; // { qId: answer }
+
+    const player = document.getElementById('globalAudioPlayer');
+    const synth = window.speechSynthesis;
+    let currentSpeakingElement = null;
+
+    function initUI() {
+      // 1. 渲染導覽跳題按鈕
+      const navSec1 = document.getElementById('qNavSec1');
+      navSec1.innerHTML = questions.filter(q => q.id <= 8).map(q => `
+        <button class="q-nav-btn" id="qnav-${q.id}" type="button" onclick="scrollToQuestion(${q.id})" title="跳至第 ${q.id} 題">
+          ${q.id}
+        </button>
+      `).join('');
+
+      const navSec2 = document.getElementById('qNavSec2');
+      navSec2.innerHTML = questions.filter(q => q.id > 8).map(q => `
+        <button class="q-nav-btn" id="qnav-${q.id}" type="button" onclick="scrollToQuestion(${q.id})" title="跳至第 ${q.id} 題">
+          ${q.id - 8}
+        </button>
+      `).join('');
+
+      // 2. 渲染第一大題：意思備選盒
+      const meaningGrid = document.getElementById('meaningBankGrid');
+      meaningGrid.innerHTML = meaningOptions.map(opt => `
+        <div class="bank-chip" onclick="playOptionAudio('${opt.mp3}', '選項${opt.letter}：${opt.text}', this)">
+          <span class="bank-chip-badge">${opt.letter}</span>
+          <span class="bank-chip-text">${opt.text}</span>
+          <span class="bank-chip-sound">🔊 聽</span>
+        </div>
+      `).join('');
+
+      // 3. 渲染第二大題：語詞盒
+      const wordGrid = document.getElementById('wordBankGrid');
+      wordGrid.innerHTML = wordBox.map(item => `
+        <div class="bank-chip" onclick="playOptionAudio('${item.mp3}', '${item.word}', this)">
+          <span class="bank-chip-badge">${item.id}</span>
+          <span class="bank-chip-text">${item.word}</span>
+          <span class="bank-chip-sound">🔊 聽</span>
+        </div>
+      `).join('');
+
+      // 4. 渲染第一大題題目清單 (1~8)
+      const sec1Container = document.getElementById('quizContainerSec1');
+      sec1Container.innerHTML = questions.filter(q => q.id <= 8).map(q => `
+        <article class="question-card" id="card-${q.id}">
+          <div class="question-head">
+            <span class="question-badge">第 ${q.id} 題</span>
+            <button class="listen-btn" id="listen-btn-${q.id}" type="button" onclick="playQuestionAudio(${q.id}, this)">
+              🔊 聽題目
+            </button>
+          </div>
+
+          <div class="question-body">
+            <span>${q.displayId}. <strong>${q.word}</strong></span>
+            <span>代號：</span>
+            <span class="paren-box" id="paren-${q.id}" onclick="handleParenClick(${q.id})" title="點擊聽讀所選代號">( &nbsp; )</span>
+          </div>
+
+          <div class="options-label">
+            <span>選擇符合的意思代號：</span>
+            <button class="btn-clear-q" type="button" onclick="clearQuestionAnswer(${q.id})">↺ 清除本題</button>
+          </div>
+
+          <div class="options-grid">
+            ${meaningOptions.map(opt => `
+              <button 
+                class="choice-btn" 
+                id="btn-q${q.id}-opt-${opt.letter}" 
+                type="button" 
+                onclick="selectSec1Option(${q.id}, '${opt.letter}')"
+              >
+                <span class="choice-badge">${opt.letter}</span>
+                <span>${opt.text}</span>
+              </button>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+
+      // 5. 渲染第二大題題目清單 (9~16)
+      const sec2Container = document.getElementById('quizContainerSec2');
+      sec2Container.innerHTML = questions.filter(q => q.id > 8).map(q => `
+        <article class="question-card" id="card-${q.id}">
+          <div class="question-head">
+            <span class="question-badge">第 ${q.displayId} 題</span>
+            <button class="listen-btn" id="listen-btn-${q.id}" type="button" onclick="playQuestionAudio(${q.id}, this)">
+              🔊 聽題目
+            </button>
+          </div>
+
+          <div class="question-body">
+            <span>${q.displayId}. ${q.prefix}</span>
+            <span class="blank-box" id="blank-${q.id}" onclick="handleBlankClick(${q.id})" title="點擊聽讀所選語詞">＿＿＿＿＿＿</span>
+            <span>${q.suffix}</span>
+          </div>
+
+          <div class="options-label">
+            <span>從語詞盒選詞填入：</span>
+            <button class="btn-clear-q" type="button" onclick="clearQuestionAnswer(${q.id})">↺ 清除本題</button>
+          </div>
+
+          <div class="options-grid">
+            ${wordBox.map(w => `
+              <button 
+                class="choice-btn" 
+                id="btn-q${q.id}-word-${w.id}" 
+                type="button" 
+                onclick="selectSec2Word(${q.id}, '${w.word}', ${w.id})"
+              >
+                <span class="choice-badge">${w.id}</span>
+                <span>${w.word}</span>
+              </button>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+
+      updateEngineUI();
+      updateProgress();
+    }
+
+    function scrollToQuestion(qId) {
+      const card = document.getElementById(`card-${qId}`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        card.classList.add('highlight');
+        setTimeout(() => card.classList.remove('highlight'), 1200);
+      }
+    }
+
+    function filterSection(sec) {
+      document.querySelectorAll('.section-tab-btn').forEach(btn => btn.classList.remove('active'));
+      const sec1Area = document.getElementById('section-1-area');
+      const sec2Area = document.getElementById('section-2-area');
+
+      if (sec === 'sec1') {
+        document.getElementById('tab-sec1').classList.add('active');
+        sec1Area.style.display = 'block';
+        sec2Area.style.display = 'none';
+        sec1Area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (sec === 'sec2') {
+        document.getElementById('tab-sec2').classList.add('active');
+        sec1Area.style.display = 'none';
+        sec2Area.style.display = 'block';
+        sec2Area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        document.getElementById('tab-all').classList.add('active');
+        sec1Area.style.display = 'block';
+        sec2Area.style.display = 'block';
+      }
+    }
+
+    // 第一大題：選代號填入括號
+    function selectSec1Option(qId, letter) {
+      userAnswers[qId] = letter;
+      const paren = document.getElementById(`paren-${qId}`);
+      if (paren) {
+        paren.textContent = `( ${letter} )`;
+        paren.classList.add('filled');
+      }
+
+      meaningOptions.forEach(opt => {
+        const btn = document.getElementById(`btn-q${qId}-opt-${opt.letter}`);
+        if (btn) {
+          if (opt.letter === letter) btn.classList.add('selected');
+          else btn.classList.remove('selected');
+        }
+      });
+
+      const optObj = meaningOptions.find(o => o.letter === letter);
+      if (optObj) {
+        playAudio(optObj.mp3, `選項${optObj.letter}：${optObj.text}`, null);
+        setStatus(`第 ${qId} 題已選擇：選項(${letter}) ${optObj.text}`);
+      }
+      updateProgress();
+    }
+
+    function handleParenClick(qId) {
+      const letter = userAnswers[qId];
+      if (letter) {
+        const optObj = meaningOptions.find(o => o.letter === letter);
+        if (optObj) {
+          playAudio(optObj.mp3, `第${qId}題已選擇：選項${optObj.letter}，${optObj.text}`, null);
+        }
+      } else {
+        const q = questions.find(item => item.id === qId);
+        if (q) playQuestionAudio(qId, null);
+      }
+    }
+
+    // 第二大題：選語詞填入空格
+    function selectSec2Word(qId, word, wordId) {
+      userAnswers[qId] = word;
+      const blank = document.getElementById(`blank-${qId}`);
+      if (blank) {
+        blank.textContent = word;
+        blank.classList.add('filled');
+      }
+
+      wordBox.forEach(w => {
+        const btn = document.getElementById(`btn-q${qId}-word-${w.id}`);
+        if (btn) {
+          if (w.word === word) btn.classList.add('selected');
+          else btn.classList.remove('selected');
+        }
+      });
+
+      const wordObj = wordBox.find(w => w.word === word);
+      if (wordObj) {
+        playAudio(wordObj.mp3, wordObj.word, null);
+        setStatus(`第 ${qId - 8} 題已填入語詞：${word}`);
+      }
+      updateProgress();
+    }
+
+    function handleBlankClick(qId) {
+      const word = userAnswers[qId];
+      if (word) {
+        const wordObj = wordBox.find(w => w.word === word);
+        if (wordObj) playAudio(wordObj.mp3, word, null);
+      } else {
+        playQuestionAudio(qId, null);
+      }
+    }
+
+    // 清除單題作答
+    function clearQuestionAnswer(qId) {
+      delete userAnswers[qId];
+      if (qId <= 8) {
+        const paren = document.getElementById(`paren-${qId}`);
+        if (paren) {
+          paren.innerHTML = '( &nbsp; )';
+          paren.classList.remove('filled');
+        }
+        meaningOptions.forEach(opt => {
+          const btn = document.getElementById(`btn-q${qId}-opt-${opt.letter}`);
+          if (btn) btn.classList.remove('selected');
+        });
+      } else {
+        const blank = document.getElementById(`blank-${qId}`);
+        if (blank) {
+          blank.textContent = '＿＿＿＿＿＿';
+          blank.classList.remove('filled');
+        }
+        wordBox.forEach(w => {
+          const btn = document.getElementById(`btn-q${qId}-word-${w.id}`);
+          if (btn) btn.classList.remove('selected');
+        });
+      }
+      updateProgress();
+      setStatus(`已清除第 ${qId <= 8 ? qId : qId - 8} 題的作答紀錄`);
+    }
+
+    function resetAllAnswers() {
+      if (confirm('確定要清空所有已作答的內容重新練習嗎？')) {
+        userAnswers = {};
+        questions.forEach(q => clearQuestionAnswer(q.id));
+        updateProgress();
+        setStatus('已重設全卷作答內容');
+      }
+    }
+
+    function updateProgress() {
+      const count = Object.keys(userAnswers).length;
+      document.getElementById('progressText').textContent = `作答進度：${count} / ${questions.length} 題`;
+
+      questions.forEach(q => {
+        const navBtn = document.getElementById(`qnav-${q.id}`);
+        if (navBtn) {
+          if (userAnswers[q.id]) navBtn.classList.add('done');
+          else navBtn.classList.remove('done');
+        }
+      });
+    }
+
+    function setStatus(msg) {
+      const el = document.getElementById('statusText');
+      if (el) el.textContent = msg;
+    }
+
+    // 播放語音（MP3 或 原生）
+    function playAudio(mp3File, rawText, elem) {
+      stopAllAudio();
+      if (elem) {
+        currentSpeakingElement = elem;
+        elem.classList.add('speaking');
+      }
+
+      if (currentEngine === 'native') {
+        speakNative(rawText, elem);
+        return;
+      }
+
+      const fullUrl = new URL(AUDIO_BASE_DIR + mp3File, window.location.href).href;
+      player.src = fullUrl;
+      player.playbackRate = currentPlaybackRate;
+      setStatus(`🔊 正在播放真人語音：${rawText}`);
+
+      const p = player.play();
+      if (p !== undefined) {
+        p.catch(err => {
+          console.warn('MP3 playback failed, fallback to native:', err);
+          speakNative(rawText, elem);
+        });
+      }
+    }
+
+    function playOptionAudio(mp3File, text, elem) {
+      playAudio(mp3File, text, elem);
+    }
+
+    function playQuestionAudio(qId, elem) {
+      const q = questions.find(item => item.id === qId);
+      if (!q) return;
+
+      const card = document.getElementById(`card-${qId}`);
+      if (card) {
+        card.classList.add('speaking');
+        currentSpeakingElement = card;
+      }
+      playAudio(q.mp3, q.spokenText, elem || card);
+    }
+
+    function speakNative(text, elem) {
+      if (!synth) {
+        setStatus('⚠️ 此瀏覽器不支援語音合成');
+        return;
+      }
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-TW';
+      u.rate = currentPlaybackRate;
+
+      const voices = synth.getVoices().filter(v => (v.lang || '').toLowerCase().includes('zh') || (v.lang || '').toLowerCase().includes('tw'));
+      if (voices.length > 0) u.voice = voices[0];
+
+      u.onend = () => {
+        if (elem) elem.classList.remove('speaking');
+        if (currentSpeakingElement) currentSpeakingElement.classList.remove('speaking');
+        setStatus('朗讀完畢');
+        if (isPlayingAll) playNextAll();
+      };
+      u.onerror = () => {
+        if (elem) elem.classList.remove('speaking');
+        if (currentSpeakingElement) currentSpeakingElement.classList.remove('speaking');
+        setStatus('語音朗讀中斷');
+      };
+
+      setStatus(`📱 正在使用本機原生語音朗讀：${text}`);
+      synth.speak(u);
+    }
+
+    player.addEventListener('ended', () => {
+      if (currentSpeakingElement) {
+        currentSpeakingElement.classList.remove('speaking');
+        currentSpeakingElement = null;
+      }
+      document.querySelectorAll('.question-card.speaking, .listen-btn.speaking').forEach(el => el.classList.remove('speaking'));
+      setStatus('朗讀完畢');
+      if (isPlayingAll) playNextAll();
+    });
+
+    player.addEventListener('error', (e) => {
+      console.warn('Player audio error, fallback to native:', e);
+      if (currentSpeakingElement && currentSpeakingElement.dataset && currentSpeakingElement.dataset.rawText) {
+        speakNative(currentSpeakingElement.dataset.rawText, currentSpeakingElement);
+      }
+    });
+
+    function stopAllAudio() {
+      if (player) {
+        try { player.pause(); player.currentTime = 0; } catch (e) {}
+      }
+      if (synth) {
+        try { synth.cancel(); } catch (e) {}
+      }
+      document.querySelectorAll('.speaking').forEach(el => el.classList.remove('speaking'));
+      currentSpeakingElement = null;
+    }
+
+    // 循序播放全卷
+    function togglePlayAll() {
+      const btn = document.getElementById('btnPlayAll');
+      if (isPlayingAll) {
+        isPlayingAll = false;
+        stopAllAudio();
+        btn.classList.remove('active');
+        btn.textContent = '▶ 循序朗讀全部';
+        setStatus('已停止循序朗讀');
+      } else {
+        isPlayingAll = true;
+        playAllIndex = 0;
+        btn.classList.add('active');
+        btn.textContent = '⏹ 停止播放';
+        playNextAll();
+      }
+    }
+
+    function playNextAll() {
+      if (!isPlayingAll) return;
+      if (playAllIndex >= questions.length) {
+        isPlayingAll = false;
+        const btn = document.getElementById('btnPlayAll');
+        btn.classList.remove('active');
+        btn.textContent = '▶ 循序朗讀全部';
+        setStatus('全卷朗讀完成！');
+        return;
+      }
+
+      const q = questions[playAllIndex];
+      scrollToQuestion(q.id);
+      playQuestionAudio(q.id, document.getElementById(`listen-btn-${q.id}`));
+      playAllIndex++;
+    }
+
+    function switchEngine(engine) {
+      stopAllAudio();
+      currentEngine = engine;
+      localStorage.setItem('voice_hub_engine', engine);
+      updateEngineUI();
+    }
+
+    function updateEngineUI() {
+      const btnNative = document.getElementById('engine-btn-native');
+      const btnMp3 = document.getElementById('engine-btn-mp3');
+      if (currentEngine === 'native') {
+        btnNative.classList.add('active');
+        btnMp3.classList.remove('active');
+        setStatus('已切換為：📱 平板原生語音模式');
+      } else {
+        btnMp3.classList.add('active');
+        btnNative.classList.remove('active');
+        setStatus('已切換為：☁️ 微軟真人語音模式 (免語音包、全設備通用)');
+      }
+    }
+
+    function testAudioSound() {
+      stopAllAudio();
+      setStatus('🔔 正在測試發音...');
+      if (currentEngine === 'native') {
+        speakNative('語音測試正常，這是平板原生語音。', null);
+      } else {
+        playAudio('q01.mp3', '語音測試正常，這是微軟真人語音。', null);
+      }
+    }
+
+    function changeSpeed(rate) {
+      currentPlaybackRate = parseFloat(rate) || 0.9;
+      if (player) player.playbackRate = currentPlaybackRate;
+      setStatus(`語速已設定為 ${currentPlaybackRate}x`);
+    }
+
+    // 初始化
+    window.addEventListener('DOMContentLoaded', initUI);
+  </script>
+</body>
+</html>
